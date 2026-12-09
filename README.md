@@ -3,8 +3,8 @@
 </p>
 <h1 align="center">aether-search</h1>
 <p align="center">
-  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.11+-blue.svg" alt="Python 3.11+"></a>
-  <a href="https://github.com/jlowin/fastmcp"><img src="https://img.shields.io/badge/FastMCP-2.0.0+-green.svg" alt="FastMCP"></a>
+  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.12-blue.svg" alt="Python 3.12"></a>
+  <a href="https://github.com/jlowin/fastmcp"><img src="https://img.shields.io/badge/FastMCP-4.2-green.svg" alt="FastMCP"></a>
 </p>
 <p align="center">
   <strong>English</strong> | <a href="README_CN.md">简体中文</a>
@@ -71,7 +71,7 @@ The DeepSeek / Tavily / Firecrawl keys drive both backend retrieval and page fet
 
 ## Installation & Setup
 
-- Python ≥ 3.11; dependencies `fastmcp` / `httpx` / `openai` / `pydantic` / `tenacity` (see [`pyproject.toml`](pyproject.toml)).
+- Python 3.12 (`==3.12.*`, pinned in [`pyproject.toml`](pyproject.toml) and [`.python-version`](.python-version)); dependencies `fastmcp` / `httpx` / `openai` / `pydantic` / `pydantic-settings` / `tenacity` are version-bounded in [`pyproject.toml`](pyproject.toml) (and locked in [`uv.lock`](uv.lock) for local `uv` runs).
 - All configuration is passed via `AETHER_*` environment variables; a `.env` in the runtime working directory also works (not committed).
 - At minimum configure a Grok endpoint or one primary-layer search backend key; the Aux LLM and all other fields are optional. The examples below only demonstrate the field format.
 
@@ -84,7 +84,7 @@ The DeepSeek / Tavily / Firecrawl keys drive both backend retrieval and page fet
   "mcpServers": {
     "aether-search": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/maliaosaide/aether-search", "aether-search"],
+      "args": ["--python", "3.12", "--from", "git+https://github.com/maliaosaide/aether-search", "aether-search"],
       "env": {
         "AETHER_GROK_API_URL": "https://api.x.ai/v1",
         "AETHER_GROK_API_KEY": "<your-key>",

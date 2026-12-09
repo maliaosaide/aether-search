@@ -3,8 +3,8 @@
 </p>
 <h1 align="center">aether-search</h1>
 <p align="center">
-  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.11+-blue.svg" alt="Python 3.11+"></a>
-  <a href="https://github.com/jlowin/fastmcp"><img src="https://img.shields.io/badge/FastMCP-2.0.0+-green.svg" alt="FastMCP"></a>
+  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.12-blue.svg" alt="Python 3.12"></a>
+  <a href="https://github.com/jlowin/fastmcp"><img src="https://img.shields.io/badge/FastMCP-4.2-green.svg" alt="FastMCP"></a>
 </p>
 <p align="center">
   <a href="README.md">English</a> | <strong>简体中文</strong>
@@ -71,7 +71,7 @@ DeepSeek / Tavily / Firecrawl 的 key 同时驱动后端检索与 `web_fetch` �
 
 ## 安装与接入
 
-- Python ≥ 3.11；依赖 `fastmcp` / `httpx` / `openai` / `pydantic` / `tenacity`（见 [`pyproject.toml`](pyproject.toml)）。
+- Python 3.12（`==3.12.*`，已固定于 [`pyproject.toml`](pyproject.toml) 与 [`.python-version`](.python-version)）；依赖 `fastmcp` / `httpx` / `openai` / `pydantic` / `pydantic-settings` / `tenacity` 在 [`pyproject.toml`](pyproject.toml) 中限定兼容版本范围（本地 `uv` 运行同步由 [`uv.lock`](uv.lock) 锁定）。
 - 配置全部通过 `AETHER_*` 环境变量传入；也可放在运行时工作目录下的 `.env`（不入库）。
 - 至少配置 Grok 端点或一个主层搜索后端 key；Aux LLM 与其余字段均可选。以下示例仅演示字段格式。
 
@@ -84,7 +84,7 @@ DeepSeek / Tavily / Firecrawl 的 key 同时驱动后端检索与 `web_fetch` �
   "mcpServers": {
     "aether-search": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/maliaosaide/aether-search", "aether-search"],
+      "args": ["--python", "3.12", "--from", "git+https://github.com/maliaosaide/aether-search", "aether-search"],
       "env": {
         "AETHER_GROK_API_URL": "https://api.x.ai/v1",
         "AETHER_GROK_API_KEY": "<your-key>",

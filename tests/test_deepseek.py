@@ -219,6 +219,17 @@ class TestDeepSeek(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(messages[-1]["content"], "Fetched full page")
         self.assertEqual(messages[-1]["tool_call_id"], "call_fetch")
 
+    async def test_llm_client_uses_sdk_timeout(self):
+        with patch.object(llm, "AsyncOpenAI", AsyncOpenAI):
+            client = llm.LLMClient()
+        try:
+            timeout = client._client._client.timeout
+            self.assertEqual(timeout.connect, 10.0)
+            self.assertEqual(timeout.read, config.settings.llm_timeout)
+            self.assertIn("Timeout(", repr(timeout))
+        finally:
+            await client._client.close()
+
 
 if __name__ == "__main__":
     unittest.main()

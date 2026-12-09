@@ -2,8 +2,7 @@
 
 from dataclasses import dataclass
 
-import httpx
-from openai import AsyncOpenAI, BadRequestError
+from openai import AsyncOpenAI, BadRequestError, Timeout
 
 from .config import settings
 
@@ -25,7 +24,7 @@ class LLMClient:
         self._client = AsyncOpenAI(
             base_url=settings.llm_api_base or None,
             api_key=settings.llm_api_key or "not-configured",
-            timeout=httpx.Timeout(settings.llm_timeout, connect=10.0),
+            timeout=Timeout(settings.llm_timeout, connect=10.0),
         )
 
     def is_configured(self) -> bool:
